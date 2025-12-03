@@ -1,0 +1,560 @@
+@charset "utf-8";
+
+/* 기본 설정 */
+body {
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main,
+.about,
+.section01,
+.section02,
+.section03 {
+    height: 100vh;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+    display: none;
+}
+
+html,
+body {
+    height: auto;
+    overflow-y: scroll;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    margin: 0;
+    padding: 0;
+    background: #000000;
+}
+
+html.scroll-block,
+body.scroll-block {
+    overflow: hidden !important;
+    height: 100vh;
+}
+
+#wrap {
+    overflow: hidden;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* 메인 */
+.main {
+    display: flex;
+    align-items: center;
+    gap: 130px;
+    white-space: nowrap;
+    max-width: 1400px;
+    width: 100%;
+    overflow: hidden;
+    margin: 0 auto;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+.main>.main_top_righttext {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    color: #fdfdfd;
+    font-weight: 500;
+    letter-spacing: 3px;
+}
+
+.main>.main_left {
+    display: flex;
+    align-items: center;
+    color: #fdfdfd;
+    padding-left: 50px;
+    gap: 10px;
+}
+
+.main>.main_left>svg.move {
+    width: 50px;
+    height: 50px;
+    transition: transform 1s ease;
+    transform: translateX(80%);
+    color: #fdfdfd;
+}
+
+.main>.main_left>svg.move.animate {
+    transform: translateX(-20%);
+}
+
+.main>.main_left>.main_left_text {
+    position: relative;
+    gap: 5px;
+    line-height: 1.1;
+}
+
+.main>.main_left>.main_left_text>h2,
+.main>.main_left>.main_left_text>span {
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: transform 1s ease, opacity 3s ease;
+    white-space: nowrap;
+}
+
+.main>.main_left>.main_left_text>h2.animate,
+.main>.main_left>.main_left_text>span.animate {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.main>.main_left>.main_left_text>h2::before {
+    content: '';
+    background: #fdfdfd;
+    width: 2px;
+    height: 45px;
+    position: absolute;
+    top: 0;
+    left: -8px;
+    opacity: 1;
+    animation: drawLine 4s ease forwards;
+}
+
+@keyframes drawLine {
+    from {
+        transform: scaleX(0);
+    }
+    to {
+        transform: scaleX(1);
+    }
+}
+
+.main>.main_right {
+    position: relative;
+}
+
+.main>.main_right>.main_line::before {
+    content: '';
+    width: 0;
+    height: 5px;
+    background: red;
+    position: absolute;
+    top: 50%;
+    left: -1.5%;
+    transform: translateY(-50%);
+    transition: width 2.5s ease;
+}
+
+.main>.main_right>.main_line.animate::before {
+    max-width: 1380px;
+    width: 106%;
+    left: -8%;
+}
+
+.main>.main_right>.main_right_top>img,
+.main>.main_right>.main_right_bottom>img {
+    max-width: 1200px;
+    width: 100%;
+    opacity: 0;
+    filter: blur(5px);
+    left: -5%;
+    position: relative;
+    transition: transform 2s ease, opacity 3s ease, filter 2s ease;
+    z-index: 1;
+}
+
+.main>.main_right>.main_right_top>img {
+    transform: translateY(-230px);
+}
+
+.main>.main_right>.main_right_bottom>img {
+    transform: translateY(230px);
+}
+
+.main>.main_right>.main_right_top>img.animate {
+    transform: translateY(4px);
+    opacity: 1;
+    filter: blur(0);
+}
+
+.main>.main_right>.main_right_bottom>img.animate {
+    transform: translateY(-1px);
+    opacity: 1;
+    filter: blur(0);
+}
+
+/* About */
+.about {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: center;
+}
+
+.about_info {
+    width: 1200px;
+    margin: 0 auto;
+}
+
+.about span {
+    display: inline-block;
+    color: white;
+}
+
+/* text01 */
+.text01 .word01 {
+    font-size: 130px;
+    font-weight: 900;
+    vertical-align: 10px;
+    margin-right: 30px;
+}
+
+.text01 .word02 {
+    font-size: 70px;
+    font-weight: 400;
+    font-style: italic;
+    vertical-align: -5px;
+    margin-right: 30px;
+}
+
+.text01 .word03 {
+    font-size: 100px;
+    font-weight: 700;
+    vertical-align: 15px;
+    margin-right: 30px;
+    color: #009BFF;
+}
+
+.text01 .word04 {
+    font-size: 80px;
+    font-weight: 500;
+    font-family: 'Courier New', monospace;
+    vertical-align: -10px;
+}
+
+/* text02 */
+.text02 .word01 {
+    font-size: 120px;
+    font-weight: 900;
+    vertical-align: 5px;
+    margin-left: 70px;
+    color: #009BFF;
+}
+
+.text02 .word02 {
+    font-size: 70px;
+    font-weight: 400;
+    vertical-align: -10px;
+    margin-left: 30px;
+}
+
+/* text03 */
+.text03 .word01 {
+    font-size: 120px;
+    font-weight: 900;
+    font-family: 'Georgia', serif;
+    vertical-align: 15px;
+    margin-right: 15px;
+}
+
+.text03 .word02 {
+    font-size: 70px;
+    font-weight: 300;
+    font-family: 'Courier New', monospace;
+    font-style: italic;
+    vertical-align: -5px;
+    margin-left: 20px;
+    margin-right: 25px;
+}
+
+.text03 .word03 {
+    font-size: 60px;
+    font-weight: 700;
+    vertical-align: 0;
+    margin-left: 15px;
+    margin-right: 25px;
+}
+
+.text03 .word04 {
+    font-size: 90px;
+    font-weight: 600;
+    color: #FFD700;
+    margin-left: 15px;
+    margin-right: 25px;
+}
+
+.text03 .word05 {
+    font-size: 80px;
+    font-weight: 400;
+    font-style: italic;
+    vertical-align: -10px;
+}
+
+.text03 .word06 {
+    font-size: 70px;
+    font-weight: 900;
+    vertical-align: 5px;
+    margin-left: 15px;
+    margin-right: 30px;
+}
+
+.text03 .word07 {
+    font-size: 100px;
+    font-weight: 700;
+}
+
+/* 공통 섹션 */
+.section01,
+.section02,
+.section03 {
+    height: 100vh;
+    position: relative;
+    margin: 0 auto;
+    width: 1200px;
+}
+
+.section01 .info01,
+.section02 .info02,
+.section03 .info03 {
+    width: 1200px;
+    height: 800px;
+    position: absolute;
+    top: 50%;
+    transform: translatey(-50%);
+}
+
+.section01 .sec_box h4,
+.section02 .sec_box h4,
+.section03 .sec_box h4 {
+    font-size: 32px;
+}
+
+.section01 .sec_box p,
+.section02 .sec_box p,
+.section03 .sec_box p {
+    font-size: 20px;
+}
+
+/* section01 */
+.section01 .info01 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.section01 .info01 .img {
+    width: 530px;
+    height: 350px;
+}
+
+.section01 .info01 .img img {
+    width: 100%;
+    height: 100%;
+}
+
+.section01 .sec_box {
+    width: 530px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.section01 .sec_box span,
+.section01 .sec_box h4,
+.section01 .sec_box p {
+    color: #fff;
+}
+
+.section01 .more_btn {
+    display: flex;
+    width: 400px;
+    justify-content: space-between;
+    margin: 50px auto;
+    gap: 20px;
+}
+
+.section01 .more_btn a {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+    padding: 10px 0;
+    border-radius: 20px;
+    border: 1px solid #CDCDCD;
+    color: #ffffff;
+    background-color: transparent;
+    text-align: center;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.section01 .more_btn a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #00CD3C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.section01 .more_btn a:hover {
+    border-color: #00CD3C;
+}
+
+.section01 .more_btn a:hover::before {
+    transform: scaleX(1);
+}
+
+/* section02 */
+.section02 .info02 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: center;
+}
+
+.section02 .img {
+    width: 530px;
+    height: 350px;
+}
+
+.section02 .img img {
+    width: 100%;
+    height: 100%;
+}
+
+.section02 .sec_box {
+    width: 530px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.section02 .sec_box span,
+.section02 .sec_box h4,
+.section02 .sec_box p {
+    color: #fff;
+}
+
+.section02 .more_btn {
+    display: flex;
+    width: 500px;
+    justify-content: space-between;
+    margin: 50px auto;
+    gap: 15px;
+}
+
+.section02 .more_btn a {
+    position: relative;
+    display: inline-block;
+    width: 155px;
+    padding: 10px 0;
+    border-radius: 20px;
+    border: 1px solid #CDCDCD;
+    color: #fff;
+    background-color: transparent;
+    overflow: hidden;
+    z-index: 1;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.section02 .more_btn a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #D33A3C;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.section02 .more_btn a:hover {
+    border-color: #D33A3C;
+}
+
+.section02 .more_btn a:hover::before {
+    transform: scaleX(1);
+}
+
+/* section03 */
+.section03 .info03 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section03 .info03 .img {
+    width: 530px;
+    height: 350px;
+}
+
+.section03 .info03 img {
+    width: 100%;
+    height: 100%;
+}
+
+.section03 .sec_box {
+    width: 530px;
+    text-align: center;
+    word-break: keep-all;
+}
+
+.section03 .sec_box span,
+.section03 .sec_box h4,
+.section03 .sec_box p {
+    color: #fff;
+}
+
+.section03 .more_btn {
+    display: flex;
+    width: 500px;
+    justify-content: space-between;
+    margin: 50px auto;
+    gap: 15px;
+}
+
+.section03 .more_btn a {
+    position: relative;
+    display: inline-block;
+    width: 155px;
+    padding: 10px 0;
+    border-radius: 20px;
+    border: 1px solid #CDCDCD;
+    color: #fff;
+    background-color: transparent;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.section03 .more_btn a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: #032523;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: -1;
+}
+
+.section03 .more_btn a:hover {
+    border-color: #032523;
+}
+
+.section03 .more_btn a:hover::before {
+    transform: scaleX(1);
+}
+
